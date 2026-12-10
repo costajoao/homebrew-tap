@@ -1,8 +1,8 @@
 class MacPump < Formula
   desc "Keeps a developer Mac from filling up"
   homepage "https://github.com/costajoao/mac-pump"
-  url "https://github.com/costajoao/mac-pump/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "df7e61d73b04193c1c8606318ed8f7c3ecc3f3b5b1a8fef9aaa755906c15252c"
+  url "https://github.com/costajoao/mac-pump/archive/refs/tags/v0.2.0.tar.gz"
+  sha256 "9a1e8ca43ca9307913af802addac90c68e669d7ad6e94fe83b41b1107bc318c1"
   license "MIT"
   head "https://github.com/costajoao/mac-pump.git", branch: "main"
 
@@ -14,9 +14,10 @@ class MacPump < Formula
   end
 
   service do
-    run [opt_bin/"mac-pump", "clean"]
-    run_type :cron
-    cron "30 12 * * *"
+    # Wakes hourly; the command exits unless a run is due.
+    run [opt_bin/"mac-pump", "clean", "--scheduled"]
+    run_type :interval
+    interval 3600
     log_path var/"log/mac-pump.log"
     error_log_path var/"log/mac-pump.log"
     environment_variables PATH: std_service_path_env
