@@ -1,8 +1,8 @@
 class MacPump < Formula
   desc "Keeps a developer Mac from filling up"
   homepage "https://github.com/costajoao/mac-pump"
-  url "https://github.com/costajoao/mac-pump/archive/refs/tags/v0.6.0.tar.gz"
-  sha256 "944bea17e5810bd83d5b1e7ad1c02efbe44a76e4307740f6b2b3ce719cf1a6cf"
+  url "https://github.com/costajoao/mac-pump/archive/refs/tags/v0.7.0.tar.gz"
+  sha256 "5cc6152be995ea0d295f366f8c1cb40ce6d014d1b46cb37f0b01dca663d6f710"
   license "MIT"
   head "https://github.com/costajoao/mac-pump.git", branch: "main"
 
@@ -11,8 +11,8 @@ class MacPump < Formula
 
   def install
     system "go", "build", *std_go_args(ldflags: "-s -w")
-    # Optional menu bar item, turned on with `mac-pump bar install`.
-    system "swiftc", "-O", "bar/mac-pump-bar.swift", "-o", bin/"mac-pump-bar"
+    # Optional menu bar app, turned on with `mac-pump app install`.
+    system "app/build.sh", prefix
   end
 
   service do
