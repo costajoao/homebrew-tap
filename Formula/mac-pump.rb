@@ -1,8 +1,8 @@
 class MacPump < Formula
   desc "Keeps a developer Mac from filling up"
   homepage "https://github.com/costajoao/mac-pump"
-  url "https://github.com/costajoao/mac-pump/archive/refs/tags/v0.8.2.tar.gz"
-  sha256 "2e9d05e995950e3c00ef29a352f8c53236326dd5cda54dcb39299a71711266f5"
+  url "https://github.com/costajoao/mac-pump/archive/refs/tags/v0.8.3.tar.gz"
+  sha256 "55bb9a0185039bd0268180a6cb8c51d0215d4a4112b163c5642173562e105aa4"
   license "MIT"
   head "https://github.com/costajoao/mac-pump.git", branch: "main"
 
